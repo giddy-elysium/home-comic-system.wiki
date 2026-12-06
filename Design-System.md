@@ -118,6 +118,7 @@ Large, filled, with an icon and a word, so the state never depends on colour alo
 | Wanted | ★ Wanted, filled `wanted` |
 | Missing | Missing, dashed `missing` outline |
 | Not out yet | Out 12 Feb, thin outline, muted text |
+| Not owned | Not owned, thin outline, muted text. For a cover or issue you have no copy of, outside a run page |
 | Read | ✓ Read, muted text with no fill, beside the other label |
 | New | NEW, small filled `new` badge beside the issue number, for issues added in the last 7 days |
 

@@ -10,7 +10,7 @@ V1 is designed for desktop. Phone layouts are parked until after V1 ([#84](https
 - **Settings:** a gear icon in the top bar.
 - **Going back:** breadcrumbs (Collection › X-Men (1991) › #4), and the browser back button.
 
-Run, Issue and the copy forms are detail pages. They are not tabs: you reach them from a list, and the section you came from stays highlighted.
+Run, Issue and the copy forms are detail pages. They are not in the top bar: you reach them from a list. The highlighted section comes from the URL (see [[Screen Navigation]]).
 
 ```mermaid
 flowchart LR
