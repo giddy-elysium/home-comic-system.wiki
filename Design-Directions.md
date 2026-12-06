@@ -40,7 +40,15 @@ Compact and inventory-style: every copy in a row, with cover, grade and box, and
 | Readability and accessibility | Condensed capitals are harder to read | Good contrast, but small captions need care | Good, but small text on phones needs care |
 | Own identity | Strong, but close to generic "comic" styling | **Distinctive and calm** | Generic |
 
-## Recommendation (for you to decide)
+## Decision: a blend of all three
+
+All three are kept for what each does best, with the editorial shelf as the base. Details are in [[Architecture Decisions]] (005):
+
+- **B, editorial shelf:** the light theme, the calm layout, runs as shelves with progress, and covers as the hero.
+- **A, comic shop:** the dark theme, and big, high-contrast status labels placed beside covers rather than over them.
+- **C, collector's archive:** the compact List view, the filter sidebar, and copy details on the issue page.
+
+## Original recommendation
 
 **B, the editorial shelf, as the app's identity, using C's compact rows as the List view.** The grid and list views are already planned in [#20](https://github.com/giddy-elysium/home-comic-system/issues/20).
 

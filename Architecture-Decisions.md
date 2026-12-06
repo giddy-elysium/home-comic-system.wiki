@@ -8,6 +8,7 @@ Short records of the decisions that shape the code. A decision is never edited a
 | 002 | Write through Server Actions that validate with zod | Accepted |
 | 003 | Build the UI with Tailwind CSS and shadcn/ui | Accepted, built in [#16](https://github.com/giddy-elysium/home-comic-system/issues/16) |
 | 004 | Keep stable ids separate from printed issue labels | Proposed, implemented in [#15](https://github.com/giddy-elysium/home-comic-system/issues/15) |
+| 005 | Blend the three design directions, with the editorial shelf as the base | Accepted, from [#68](https://github.com/giddy-elysium/home-comic-system/issues/68) |
 
 ## 001: Store the collection in a local SQLite file
 
@@ -38,3 +39,19 @@ Short records of the decisions that shape the code. A decision is never edited a
 - **Consequences:**
   - Corrections and catalogue refreshes never break links to copies or wishlist entries.
   - Existing marks need a one-time mapping ([#14](https://github.com/giddy-elysium/home-comic-system/issues/14)).
+
+## 005: Blend the three design directions, with the editorial shelf as the base
+
+- **Context:** three directions for the Collection screen were compared in [[Design Directions]]: contemporary comic shop, editorial shelf and collector's archive. Each was strongest at something different.
+- **Decision:** a blend.
+  - **From B, editorial shelf (the base):** the light theme, the calm layout, serif display headings, runs shown as shelves with a progress line, and uncropped covers as the hero.
+  - **From A, comic shop:**
+    - **the dark theme:** near-black background with a bright accent
+    - **big, high-contrast status labels** (Owned, Wanted, Missing), placed below or beside the cover, never over the art
+    - an energetic accent for what's new
+  - **From C, collector's archive:**
+    - the compact **List** view: a thumbnail, title and issue, cover, status and box on one line
+    - the filter sidebar on desktop
+    - the copy details table on the issue page: grade, certificate and box
+- **Not taken:** A's labels over the cover art and its condensed all-caps headings; C's spreadsheet look as the default view; B's small status dots.
+- **Consequences:** [#72](https://github.com/giddy-elysium/home-comic-system/issues/72) turns this into colours, type and components for both themes, and [#71](https://github.com/giddy-elysium/home-comic-system/issues/71) applies it to each screen.
