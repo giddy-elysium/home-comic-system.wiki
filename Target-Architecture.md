@@ -31,7 +31,7 @@ Everything stays inside `src/`, and each concern has one obvious home:
 
 V1 runs on one machine at home. Access from other devices waits for the deployment decision ([#39](https://github.com/giddy-elysium/home-comic-system/issues/39)), and network access requires authentication first ([#34](https://github.com/giddy-elysium/home-comic-system/issues/34)).
 
-A phone app that works away from home is V2. Its approach is decided in Milestone 06 ([#52](https://github.com/giddy-elysium/home-comic-system/issues/52), [#53](https://github.com/giddy-elysium/home-comic-system/issues/53)).
+A phone app that works away from home is V2. Its approach is decided in v1.1.0 ([#52](https://github.com/giddy-elysium/home-comic-system/issues/52), [#53](https://github.com/giddy-elysium/home-comic-system/issues/53)).
 
 ## Not decided yet
 
