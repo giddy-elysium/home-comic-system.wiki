@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8"><title>Components</title><link rel="stylesheet" href="tokens.css"><style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:var(--text-body)}
+a{color:inherit}
+:focus-visible,.focus{outline:2px solid var(--focus);outline-offset:2px}
+.btn{height:var(--control-height);padding:0 var(--space-4);border-radius:var(--radius-control);font:600 14px/1 var(--font-ui);display:inline-flex;align-items:center;gap:var(--space-2);border:1px solid transparent;background:none;color:var(--text);cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.secondary{border-color:var(--border-strong);background:var(--surface)}
+.btn.quiet{padding:0 var(--space-2);text-decoration:underline;text-underline-offset:3px}
+.label{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--radius-control);font:var(--text-label);letter-spacing:.02em;white-space:nowrap}
+.label.owned{background:var(--owned);color:var(--on-owned)}
+.label.wanted{background:var(--wanted);color:var(--on-wanted)}
+.label.missing{border:2px dashed var(--missing);color:var(--missing)}
+.label.upcoming{border:1px solid var(--border-strong);color:var(--text-muted);font-weight:600}
+.label.read{color:var(--text-muted);font-weight:600;padding:0 2px}
+.badge-new{background:var(--new);color:var(--on-new);font:800 11px/1 var(--font-ui);letter-spacing:.08em;padding:5px 7px;border-radius:var(--radius-control)}
+.toggle{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius-control);overflow:hidden;background:var(--surface)}
+.toggle button{height:36px;padding:0 14px;border:0;background:none;font:600 13px/1 var(--font-ui);color:var(--text);display:flex;align-items:center;gap:6px}
+.toggle button+button{border-left:1px solid var(--border-strong)}
+.toggle button[aria-pressed=true].o{background:var(--owned);color:var(--on-owned)}
+.toggle button[aria-pressed=true].w{background:var(--wanted);color:var(--on-wanted)}
+.toggle.saving{opacity:.7}
+.toggle.failed{border:2px solid var(--danger)}
+.fail-note{color:var(--danger);font:600 13px/1.3 var(--font-ui);display:flex;gap:6px;align-items:center;margin-top:6px}
+.cover{position:relative;border-radius:var(--radius-cover);box-shadow:var(--cover-shadow);display:flex;flex-direction:column;justify-content:space-between;padding:10px;color:#fff;overflow:hidden}
+.cover .t{font:700 10px/1.1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase}
+.cover .n{font:600 40px/1 var(--font-display);align-self:flex-end}
+.cover.missing{background:none;box-shadow:none;border:2px dashed var(--missing);color:var(--missing);justify-content:center;align-items:center;text-align:center;font:600 13px/1.4 var(--font-ui)}
+.book{position:relative;flex:0 0 auto;width:var(--cover-m)}
+.book.wide{width:286px}
+.cap{margin-top:var(--space-3);display:flex;flex-direction:column;gap:6px}
+.cap .num{font:600 14px/1.2 var(--font-ui)}
+.cap .sub{font:var(--text-small);color:var(--text-muted)}
+.caption{font:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.progress{height:4px;background:var(--track);border-radius:2px}
+.progress span{display:block;height:100%;background:var(--accent);border-radius:2px}
+.search{display:flex;align-items:center;gap:var(--space-2);height:var(--control-height);width:380px;padding:0 var(--space-2) 0 var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--text-muted);font:var(--text-small)}
+.search kbd{margin-left:auto;font:600 12px/1 var(--font-ui);border:1px solid var(--border-strong);border-radius:4px;padding:4px 7px;color:var(--text-muted)}
+.chip{height:32px;padding:0 var(--space-3);border-radius:var(--radius-pill);border:1px solid var(--border-strong);font:600 13px/1 var(--font-ui);display:inline-flex;align-items:center;gap:6px;background:var(--surface)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.toast{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-4);border-radius:var(--radius-control);background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--danger);box-shadow:0 12px 32px -12px rgb(0 0 0 / .45);font:var(--text-small)}
+.toast.ok{border-left-color:var(--owned)}
+.toast strong{font-weight:600}
+.row{display:grid;grid-template-columns:48px 1fr 110px 120px 90px 60px;align-items:center;gap:var(--space-4);padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border);font:var(--text-small)}
+.row .label{justify-self:start}
+.row .thumb{width:var(--cover-s);border-radius:var(--radius-cover);height:72px}
+.row .title{font:600 14px/1.3 var(--font-ui)}
+.row .muted{color:var(--text-muted)}
+</style></head><body><div style="display:grid;grid-template-columns:1fr 1fr">
+<div data-theme="light" style="background:var(--bg);color:var(--text);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-6)">
+  <h2 style="font:var(--text-h1)">Light</h2>
+  <div><div class="caption">Buttons</div><div style="display:flex;gap:var(--space-3);margin-top:var(--space-3)"><button class="btn primary">Add a copy</button><button class="btn secondary">Cancel</button><button class="btn quiet">Clear filters</button><button class="btn secondary focus">Focused</button></div></div>
+  <div><div class="caption">Status labels</div><div style="display:flex;gap:var(--space-3);margin-top:var(--space-3);align-items:center"><span class="label owned">✓ Owned</span><span class="label wanted">★ Wanted</span><span class="label missing">Missing</span><span class="label upcoming">Out 12 Feb</span><span class="label read">✓ Read</span><span class="badge-new">NEW</span></div></div>
+  <div><div class="caption">Status toggle</div><div style="display:grid;grid-template-columns:repeat(3,auto);gap:var(--space-4) var(--space-5);margin-top:var(--space-3);justify-content:start;font:var(--text-small)">
+    <div><div class="toggle"><button class="o" aria-pressed="false">✓ Owned</button><button class="w" aria-pressed="false">★ Wanted</button></div><div class="sub" style="color:var(--text-muted);margin-top:4px">Off</div></div><div><div class="toggle"><button class="o" aria-pressed="true">✓ Owned</button><button class="w" aria-pressed="false">★ Wanted</button></div><div class="sub" style="color:var(--text-muted);margin-top:4px">Owned</div></div><div><div class="toggle"><button class="o" aria-pressed="false">✓ Owned</button><button class="w" aria-pressed="true">★ Wanted</button></div><div class="sub" style="color:var(--text-muted);margin-top:4px">Wanted</div></div>
+    <div><div class="toggle saving"><button class="o" aria-pressed="true">◌ Saving…</button><button class="w" aria-pressed="false">★ Wanted</button></div><div style="color:var(--text-muted);margin-top:4px">Saving</div></div>
+    <div><div class="toggle failed"><button class="o" aria-pressed="false">✓ Owned</button><button class="w" aria-pressed="false">★ Wanted</button></div><div class="fail-note">! Not saved · <u>Try again</u></div></div>
+  </div></div>
+  <div><div class="caption">Cover cards: covers keep their shape</div><div style="display:flex;gap:var(--space-5);margin-top:var(--space-4);align-items:flex-start">
+    <div class="book"><div class="cover" style="background:linear-gradient(160deg,#c8102e,#3a0610 70%);aspect-ratio:2/3"><span class="t">Spider-Man</span><span class="n">#1</span></div><div class="cap"><span class="num" style="display:flex;gap:8px;align-items:center">#1</span><span class="sub">2:3</span><span style="display:flex;gap:8px;align-items:center"><span class="label owned">✓ Owned</span></span></div></div>
+    <div class="book wide"><div class="cover" style="background:linear-gradient(160deg,#c4562c,#5a1d0d 70%);aspect-ratio:1200/630"><span class="t">Saga</span><span class="n">#1</span></div><div class="cap"><span class="num" style="display:flex;gap:8px;align-items:center">#1</span><span class="sub">Landscape, double width</span><span style="display:flex;gap:8px;align-items:center"><span class="label wanted">★ Wanted</span></span></div></div>
+    <div class="book"><div class="cover missing" style="aspect-ratio:2/3">Missing<br>#7</div><div class="cap"><span class="num" style="display:flex;gap:8px;align-items:center">#7</span><span class="sub">Missing</span><span style="display:flex;gap:8px;align-items:center"><span class="label missing">Missing</span></span></div></div>
+  </div></div>
+  <div><div class="caption">List rows</div><div style="margin-top:var(--space-3);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-control)">
+    <div class="row"><div class="thumb" style="background:linear-gradient(160deg,#c8102e,#3a0610 70%)"></div><div><div class="title">Amazing Spider-Man (1963)</div><div class="muted">#300</div></div><span class="muted">Cover A</span><span class="label owned">✓ Owned</span><span class="muted">Box 3</span><span class="muted">Read</span></div><div class="row"><div class="thumb" style="background:linear-gradient(160deg,#5b3f8c,#1c1233 70%)"></div><div><div class="title">House of X (2019)</div><div class="muted">#1</div></div><span class="muted">Cover B</span><span class="label wanted">★ Wanted</span><span class="muted">—</span><span class="muted"></span></div><div class="row"><div class="thumb" style="background:linear-gradient(160deg,#1d4f9c,#0b1f45 70%)"></div><div><div class="title">X-Men (1991)</div><div class="muted">#4</div></div><span class="muted">—</span><span class="label missing">Missing</span><span class="muted">—</span><span class="muted"></span></div>
+  </div></div>
+  <div><div class="caption">Search, filters and progress</div><div style="display:flex;gap:var(--space-4);margin-top:var(--space-3);align-items:center"><div class="search" style="width:300px">⌕ Search runs and issues<kbd>/</kbd></div><span class="chip on">Marvel ✕</span><span class="chip">Unread</span></div>
+    <div style="margin-top:var(--space-4);max-width:420px"><div style="display:flex;justify-content:space-between;font:600 14px/1 var(--font-ui);margin-bottom:var(--space-2)"><span>X-Men</span><span>12 of 20</span></div><div class="progress"><span style="width:60%"></span></div></div></div>
+  <div><div class="caption">Toasts</div><div style="display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-3);max-width:460px">
+    <div class="toast ok"><span style="color:var(--owned);font-weight:700">✓</span><span>Saved X-Men #5 as owned.</span><button class="btn quiet" style="margin-left:auto">Undo</button></div>
+    <div class="toast"><span style="color:var(--danger);font-weight:700">!</span><span><strong>Couldn't save.</strong> Your change is kept here.</span><button class="btn secondary" style="margin-left:auto">Try again</button></div>
+  </div></div>
+</div>
+<div data-theme="dark" style="background:var(--bg);color:var(--text);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-6)">
+  <h2 style="font:var(--text-h1)">Dark</h2>
+  <div><div class="caption">Buttons</div><div style="display:flex;gap:var(--space-3);margin-top:var(--space-3)"><button class="btn primary">Add a copy</button><button class="btn secondary">Cancel</button><button class="btn quiet">Clear filters</button><button class="btn secondary focus">Focused</button></div></div>
+  <div><div class="caption">Status labels</div><div style="display:flex;gap:var(--space-3);margin-top:var(--space-3);align-items:center"><span class="label owned">✓ Owned</span><span class="label wanted">★ Wanted</span><span class="label missing">Missing</span><span class="label upcoming">Out 12 Feb</span><span class="label read">✓ Read</span><span class="badge-new">NEW</span></div></div>
+  <div><div class="caption">Status toggle</div><div style="display:grid;grid-template-columns:repeat(3,auto);gap:var(--space-4) var(--space-5);margin-top:var(--space-3);justify-content:start;font:var(--text-small)">
+    <div><div class="toggle"><button class="o" aria-pressed="false">✓ Owned</button><button class="w" aria-pressed="false">★ Wanted</button></div><div class="sub" style="color:var(--text-muted);margin-top:4px">Off</div></div><div><div class="toggle"><button class="o" aria-pressed="true">✓ Owned</button><button class="w" aria-pressed="false">★ Wanted</button></div><div class="sub" style="color:var(--text-muted);margin-top:4px">Owned</div></div><div><div class="toggle"><button class="o" aria-pressed="false">✓ Owned</button><button class="w" aria-pressed="true">★ Wanted</button></div><div class="sub" style="color:var(--text-muted);margin-top:4px">Wanted</div></div>
+    <div><div class="toggle saving"><button class="o" aria-pressed="true">◌ Saving…</button><button class="w" aria-pressed="false">★ Wanted</button></div><div style="color:var(--text-muted);margin-top:4px">Saving</div></div>
+    <div><div class="toggle failed"><button class="o" aria-pressed="false">✓ Owned</button><button class="w" aria-pressed="false">★ Wanted</button></div><div class="fail-note">! Not saved · <u>Try again</u></div></div>
+  </div></div>
+  <div><div class="caption">Cover cards: covers keep their shape</div><div style="display:flex;gap:var(--space-5);margin-top:var(--space-4);align-items:flex-start">
+    <div class="book"><div class="cover" style="background:linear-gradient(160deg,#c8102e,#3a0610 70%);aspect-ratio:2/3"><span class="t">Spider-Man</span><span class="n">#1</span></div><div class="cap"><span class="num" style="display:flex;gap:8px;align-items:center">#1</span><span class="sub">2:3</span><span style="display:flex;gap:8px;align-items:center"><span class="label owned">✓ Owned</span></span></div></div>
+    <div class="book wide"><div class="cover" style="background:linear-gradient(160deg,#c4562c,#5a1d0d 70%);aspect-ratio:1200/630"><span class="t">Saga</span><span class="n">#1</span></div><div class="cap"><span class="num" style="display:flex;gap:8px;align-items:center">#1</span><span class="sub">Landscape, double width</span><span style="display:flex;gap:8px;align-items:center"><span class="label wanted">★ Wanted</span></span></div></div>
+    <div class="book"><div class="cover missing" style="aspect-ratio:2/3">Missing<br>#7</div><div class="cap"><span class="num" style="display:flex;gap:8px;align-items:center">#7</span><span class="sub">Missing</span><span style="display:flex;gap:8px;align-items:center"><span class="label missing">Missing</span></span></div></div>
+  </div></div>
+  <div><div class="caption">List rows</div><div style="margin-top:var(--space-3);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-control)">
+    <div class="row"><div class="thumb" style="background:linear-gradient(160deg,#c8102e,#3a0610 70%)"></div><div><div class="title">Amazing Spider-Man (1963)</div><div class="muted">#300</div></div><span class="muted">Cover A</span><span class="label owned">✓ Owned</span><span class="muted">Box 3</span><span class="muted">Read</span></div><div class="row"><div class="thumb" style="background:linear-gradient(160deg,#5b3f8c,#1c1233 70%)"></div><div><div class="title">House of X (2019)</div><div class="muted">#1</div></div><span class="muted">Cover B</span><span class="label wanted">★ Wanted</span><span class="muted">—</span><span class="muted"></span></div><div class="row"><div class="thumb" style="background:linear-gradient(160deg,#1d4f9c,#0b1f45 70%)"></div><div><div class="title">X-Men (1991)</div><div class="muted">#4</div></div><span class="muted">—</span><span class="label missing">Missing</span><span class="muted">—</span><span class="muted"></span></div>
+  </div></div>
+  <div><div class="caption">Search, filters and progress</div><div style="display:flex;gap:var(--space-4);margin-top:var(--space-3);align-items:center"><div class="search" style="width:300px">⌕ Search runs and issues<kbd>/</kbd></div><span class="chip on">Marvel ✕</span><span class="chip">Unread</span></div>
+    <div style="margin-top:var(--space-4);max-width:420px"><div style="display:flex;justify-content:space-between;font:600 14px/1 var(--font-ui);margin-bottom:var(--space-2)"><span>X-Men</span><span>12 of 20</span></div><div class="progress"><span style="width:60%"></span></div></div></div>
+  <div><div class="caption">Toasts</div><div style="display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-3);max-width:460px">
+    <div class="toast ok"><span style="color:var(--owned);font-weight:700">✓</span><span>Saved X-Men #5 as owned.</span><button class="btn quiet" style="margin-left:auto">Undo</button></div>
+    <div class="toast"><span style="color:var(--danger);font-weight:700">!</span><span><strong>Couldn't save.</strong> Your change is kept here.</span><button class="btn secondary" style="margin-left:auto">Try again</button></div>
+  </div></div>
+</div></div></body></html>

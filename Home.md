@@ -13,6 +13,7 @@ A comic collection app you run at home. Browse your covers, see what's missing f
 
 - [[Design Directions]]: the three looks explored, and the blend chosen.
 - [[Page Map]]: every page, its URL, and how you move between them.
+- [[Design System]]: colours, type, spacing and components, with the new look in light and dark.
 
 - [[Current Architecture]]: how the app works today, and its known limits.
 - [[Target Architecture]]: where the V1 code is heading.
