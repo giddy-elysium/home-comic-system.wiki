@@ -9,18 +9,20 @@ How the app works today, as of [v0.5.0](https://github.com/giddy-elysium/home-co
 - Input validation with [zod](https://zod.dev/).
 - Styling with [Tailwind CSS](https://tailwindcss.com/) 4 and theme tokens in CSS, components in the [shadcn/ui](https://ui.shadcn.com/) pattern, and [Lucide](https://lucide.dev/) icons. See [[Design System]].
 - Tests with the Node.js test runner, [jsdom](https://github.com/jsdom/jsdom) and [axe-core](https://github.com/dequelabs/axe-core) for components, and [Playwright](https://playwright.dev/) in Chrome for pages, keyboard use and journeys.
-- CI on GitHub Actions: lint, typecheck, tests with coverage, build, then the page tests.
+- API documentation generated from the zod definitions as OpenAPI 3.1, shown with [Scalar](https://github.com/scalar/scalar) at `/api-docs`.
+- CI on GitHub Actions, on pull requests, `main` and every `release/` branch: lint, typecheck, tests with coverage, build, then the page tests.
 
 ## Where things are
 
 | Folder | What it holds |
 | --- | --- |
-| `src/app/` | The pages: Collection, Search, Run and Issue (`runs/`), Wishlist, Add a comic, the copy forms (`copies/` and `runs/.../copies/`), Settings, not found and errors. Also the quick-results API (`api/search/`), the layout with the top bar, the theme tokens (`globals.css`), and the Server Actions that save changes (`actions.ts`). See [[Page Map]]. |
+| `src/app/` | The pages: Collection, Search, Run and Issue (`runs/`), Wishlist, Add a comic, the copy forms (`copies/` and `runs/.../copies/`), Settings, not found and errors. Also the API reference page (`api-docs/`), the routes under `api/` (quick results, the OpenAPI document, and the Scalar script served locally), the layout with the top bar, the theme tokens (`globals.css`), and the Server Actions that save changes (`actions.ts`). See [[Page Map]]. |
 | `src/components/` | `ui/`: the design system components. `shell/`: the top bar, search box and breadcrumbs. `collection/`: cover cards, the owned and wanted control, I bought it and the copy fields. `settings/`: the theme choice. |
-| `src/lib/` | The series catalogue (`catalog.ts`), collection types (`collection.ts`), database reads and writes (`collection-store.ts`), search (`search.ts`), the theme setting (`theme.ts`), and the browser import parser (`browser-import.ts`). |
+| `src/lib/` | The series catalogue (`catalog.ts`), collection types (`collection.ts`), database reads and writes (`collection-store.ts`), search (`search.ts`), the theme setting (`theme.ts`), the API definitions and OpenAPI document (`api/`), and the browser import parser (`browser-import.ts`). |
 | `src/db/` | The connection, schema, migrations and seed JSON for the catalogue. |
 | `tests/` | Unit, database and component tests, against temporary databases (`npm test`). |
 | `e2e/` | Page tests in Chrome: accessibility in light and dark, keyboard use, and the four [[Page Map]] journeys (`npm run test:pages`, after `npm run build`). |
+| `docs/openapi.json` | A copy of the OpenAPI document, written by `npm run docs:api` and checked by the tests. |
 | `data/` | Your `collection.db`. It is never committed. |
 
 ## How data flows
