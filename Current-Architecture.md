@@ -1,6 +1,6 @@
 # Current Architecture
 
-How the app works today, on `main` plus the open layout pull request ([#12](https://github.com/giddy-elysium/home-comic-system/pull/12)). For setup steps, see the [README](https://github.com/giddy-elysium/home-comic-system#readme).
+How the app works today, as of [v0.4.0](https://github.com/giddy-elysium/home-comic-system/releases/tag/v0.4.0). For setup steps, see the [README](https://github.com/giddy-elysium/home-comic-system#readme).
 
 ## Stack
 
@@ -15,9 +15,9 @@ How the app works today, on `main` plus the open layout pull request ([#12](http
 | --- | --- |
 | `src/app/` | The single page (`page.tsx`), layout, global styles, and the Server Actions that save changes (`actions.ts`). |
 | `src/components/dashboard/` | The one screen, split into header stats, series rail, issue panel and cover wall. |
-| `src/lib/` | The series catalogue (`catalog.ts`), collection types (`collection.ts`), database reads and writes (`collection-store.ts`), and the browser import parser (`browser-import.ts`, in [#35](https://github.com/giddy-elysium/home-comic-system/pull/35)). |
+| `src/lib/` | The series catalogue (`catalog.ts`), collection types (`collection.ts`), database reads and writes (`collection-store.ts`), and the browser import parser (`browser-import.ts`). |
 | `src/db/` | The connection, schema, migrations and seed JSON for the catalogue. |
-| `tests/` | Tests against temporary databases, in [#35](https://github.com/giddy-elysium/home-comic-system/pull/35). |
+| `tests/` | Tests against temporary databases (`npm test`). |
 | `data/` | Your `collection.db`. It is never committed. |
 
 ## How data flows
@@ -43,7 +43,6 @@ Each limit is confirmed in the code and tracked in an issue.
 | The A Man Among Ye covers are 1200×630 social-media images, cropped to 2:3 on screen | [#36](https://github.com/giddy-elysium/home-comic-system/issues/36), [#16](https://github.com/giddy-elysium/home-comic-system/issues/16) |
 | Every save renders the whole page again, and the whole catalogue goes to the browser | [#31](https://github.com/giddy-elysium/home-comic-system/issues/31), [#29](https://github.com/giddy-elysium/home-comic-system/issues/29) |
 | No login, so the app is only safe on one trusted machine | [#39](https://github.com/giddy-elysium/home-comic-system/issues/39), [#34](https://github.com/giddy-elysium/home-comic-system/issues/34) |
-| `main` requires a pull request, but no checks have to pass first | [#37](https://github.com/giddy-elysium/home-comic-system/issues/37) |
 
 ## Series catalogue
 

@@ -6,7 +6,8 @@ A comic collection app you run at home. Browse your covers, see what's missing f
 
 - **[[Roadmap]]**: milestones, what blocks each release, and where to start.
 - **[Project board](https://github.com/users/giddy-elysium/projects/2)**: Backlog → Ready → In Progress → Review → Done.
-- **[First Ready issue: #37](https://github.com/giddy-elysium/home-comic-system/issues/37)**.
+- **[Ready issues](https://github.com/users/giddy-elysium/projects/2/views/1?filterQuery=status%3AReady)**: where to start.
+- **Latest release: [v0.4.0](https://github.com/giddy-elysium/home-comic-system/releases/tag/v0.4.0)**.
 
 ## Design
 
