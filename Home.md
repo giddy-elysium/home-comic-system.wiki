@@ -1,0 +1,24 @@
+# Comic Collection Portal
+
+A comic collection app you run at home. Browse your covers, see what's missing from a run, and check whether you own an issue before buying it.
+
+## Start here
+
+- **[[Roadmap]]**: milestones, what blocks each release, and where to start.
+- **[Project board](https://github.com/users/giddy-elysium/projects/2)**: Backlog → Ready → In Progress → Review → Done.
+- **[First Ready issue: #37](https://github.com/giddy-elysium/home-comic-system/issues/37)**.
+
+## Design
+
+- [[Current Architecture]]: how the app works today, and its known limits.
+- [[Target Architecture]]: where the V1 code is heading.
+- [[Data Model]]: series, issues, editions, copies, wishlist and reading status.
+- [[Architecture Decisions]]: the decisions behind the design, and why they were made.
+
+## In the repository
+
+Setup, scripts and contributing rules stay with the code, so they always match the version you have checked out:
+
+- [README](https://github.com/giddy-elysium/home-comic-system#readme): requirements, install and run.
+- [Contributing](https://github.com/giddy-elysium/home-comic-system/blob/main/docs/CONTRIBUTING.md): branches, pull request titles, the changelog and releases.
+- [Changelog](https://github.com/giddy-elysium/home-comic-system/blob/main/CHANGELOG.md).
