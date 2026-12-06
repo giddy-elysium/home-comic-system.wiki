@@ -44,3 +44,13 @@ Each limit is confirmed in the code and tracked in an issue.
 | Every save renders the whole page again, and the whole catalogue goes to the browser | [#31](https://github.com/giddy-elysium/home-comic-system/issues/31), [#29](https://github.com/giddy-elysium/home-comic-system/issues/29) |
 | No login, so the app is only safe on one trusted machine | [#39](https://github.com/giddy-elysium/home-comic-system/issues/39), [#34](https://github.com/giddy-elysium/home-comic-system/issues/34) |
 | `main` requires a pull request, but no checks have to pass first | [#37](https://github.com/giddy-elysium/home-comic-system/issues/37) |
+
+## Series catalogue
+
+The catalogue is reference data rather than your data, so for now it lives in committed JSON files. Each series has an entry in `src/lib/catalog.ts` that points at its file in `src/db/seed/catalog/`.
+
+`npm run sync:series` refreshes A Man Among Ye from Image Comics. New Mutants data is maintained by hand. Validating refreshes is tracked in [#44](https://github.com/giddy-elysium/home-comic-system/issues/44).
+
+## Cover images
+
+Covers load from the publishers' sites through Next.js image optimization, which resizes them for the screen. The allowed sites are listed under `images.remotePatterns` in `next.config.mjs`. A series whose covers come from another site needs that site added there.
