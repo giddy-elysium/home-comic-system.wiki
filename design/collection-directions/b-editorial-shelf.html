@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction B: Editorial shelf</title><style>
+*{box-sizing:border-box;margin:0}
+body{background:#f6f1e7;color:#1f1b16;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:28px;padding:22px 48px;border-bottom:1px solid #d9cfbd}
+.brand{font:italic 600 24px/1 Georgia,"Times New Roman",serif}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{color:#6b6153;text-decoration:none;padding:10px 0}
+nav a.on{color:#1f1b16;border-bottom:2px solid #a2412b}
+.search{margin-left:auto;width:340px;height:44px;border:1px solid #cbbfa9;border-radius:22px;display:flex;align-items:center;padding:0 18px;color:#8a7f70;background:#fffdf8}
+main{padding:36px 48px 48px;max-width:1440px}
+h1{font:400 44px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.5px}
+.sub{color:#6b6153;margin:8px 0 6px}
+.controls{display:flex;gap:10px;margin:18px 0 8px}
+.chip{white-space:nowrap;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:22px;border:1px solid #cbbfa9;font-size:14px;color:#4b4338}
+.chip.on{background:#1f1b16;color:#f6f1e7;border-color:#1f1b16}
+section{margin-top:38px}
+.runhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.runhead h2{font:400 28px/1.2 Georgia,serif}
+.runhead .meta{font:600 12px/1 "Segoe UI",sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8a7f70}
+.runhead .count{margin-left:auto;font-size:14px;color:#4b4338}
+.line{height:3px;background:#e3d9c7;margin:12px 0 18px;border-radius:2px}
+.line span{display:block;height:100%;background:#a2412b;border-radius:2px}
+.shelf{display:flex;gap:26px;align-items:flex-end;padding-bottom:14px;border-bottom:10px solid #e0d3bd;box-shadow:0 14px 0 -6px #cdbfa6;overflow-x:auto}
+.book{flex:0 0 auto;width:150px}
+.book.wide{width:250px}
+.cover{width:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10px;color:#fff;border-radius:2px;box-shadow:0 10px 18px -8px #3d2e1a99;position:relative;overflow:hidden}
+.c-title{font:600 10px/1.1 "Segoe UI",sans-serif;letter-spacing:1.2px}
+.c-num{font:400 40px/1 Georgia,serif;align-self:flex-end}
+.c-missing{position:absolute;inset:0;background:#f6f1e7d9;border:2px dashed #a2412b}
+.cap{margin-top:10px;font-size:13px;color:#4b4338;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.owned .dot{background:#2f6b45}.wanted .dot{background:#c98a1a}.missing .dot{border:2px solid #a2412b}
+.cap small{color:#8a7f70}
+.dock{display:none}
+@media (max-width:700px){
+  header{padding:16px 20px;gap:12px}
+  header nav,header .search{display:none}
+  main{padding:22px 20px 96px}
+  h1{font-size:32px}
+  .controls{overflow:hidden}
+  section{margin-top:28px}
+  .runhead h2{font-size:22px}
+  .runhead .count{margin-left:0;width:100%}
+  .shelf{gap:16px}
+  .book{width:118px}.book.wide{width:210px}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;padding:12px 16px 18px;background:#f6f1e7f2;border-top:1px solid #d9cfbd;gap:10px;align-items:center}
+  .dock .search{display:flex;width:auto;flex:1;margin:0}
+}
+</style></head><body>
+<header><div class="brand">Comic Collection</div><nav><a href="#">Search</a><a class="on" href="#">Collection</a><a href="#">Wishlist</a></nav><div class="search">Search: x-men 4, saga, annual…</div></header>
+<main><h1>Your shelves</h1><div class="sub">214 issues · 37 runs · 46 wanted</div>
+<div class="controls"><span class="chip on">Shelves</span><span class="chip">List</span><span class="chip">Missing only</span><span class="chip">Unread</span></div>
+<section><div class="runhead"><h2>New Mutants</h2><span class="meta">Marvel · 2019–2022</span><span class="count">18 of 33 released issues</span></div>
+<div class="line"><span style="width:55%"></span></div>
+<div class="shelf"><div class="book  owned"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(205 70% 42%),hsl(245 65% 22%));" role="img" aria-label="New Mutants (2019) #1">
+    <span class="c-title">NEW MUTANTS</span><span class="c-num">1</span></div><div class="cap"><span class="dot"></span>#1 Owned</div></div><div class="book  owned"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(205 70% 42%),hsl(245 65% 22%));" role="img" aria-label="New Mutants (2019) #2">
+    <span class="c-title">NEW MUTANTS</span><span class="c-num">2</span></div><div class="cap"><span class="dot"></span>#2 Owned</div></div><div class="book  wanted"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(205 70% 42%),hsl(245 65% 22%));" role="img" aria-label="New Mutants (2019) #3">
+    <span class="c-title">NEW MUTANTS</span><span class="c-num">3</span></div><div class="cap"><span class="dot"></span>#3 Wanted</div></div><div class="book  owned"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(205 70% 42%),hsl(245 65% 22%));" role="img" aria-label="New Mutants (2019) #4, Cover B">
+    <span class="c-title">NEW MUTANTS</span><span class="c-num">4</span></div><div class="cap"><span class="dot"></span>#4 Owned <small>Cover B</small></div></div><div class="book  owned"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(205 70% 42%),hsl(245 65% 22%));" role="img" aria-label="New Mutants (2019) #5">
+    <span class="c-title">NEW MUTANTS</span><span class="c-num">5</span></div><div class="cap"><span class="dot"></span>#5 Owned</div></div><div class="book  missing"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(205 70% 42%),hsl(245 65% 22%));" role="img" aria-label="New Mutants (2019) #6">
+    <span class="c-title">NEW MUTANTS</span><span class="c-num">6</span><span class="c-missing"></span></div><div class="cap"><span class="dot"></span>#6 Missing</div></div></div></section><section><div class="runhead"><h2>X-Men</h2><span class="meta">Marvel · 1991–2001</span><span class="count">6 of 113 released issues</span></div>
+<div class="line"><span style="width:5%"></span></div>
+<div class="shelf"><div class="book  owned"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(48 70% 42%),hsl(88 65% 22%));" role="img" aria-label="X-Men (1991) #½">
+    <span class="c-title">X-MEN</span><span class="c-num">½</span></div><div class="cap"><span class="dot"></span>#½ Owned</div></div><div class="book  owned"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(48 70% 42%),hsl(88 65% 22%));" role="img" aria-label="X-Men (1991) #1, Cover D">
+    <span class="c-title">X-MEN</span><span class="c-num">1</span></div><div class="cap"><span class="dot"></span>#1 Owned <small>Cover D</small></div></div><div class="book  missing"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(48 70% 42%),hsl(88 65% 22%));" role="img" aria-label="X-Men (1991) #2">
+    <span class="c-title">X-MEN</span><span class="c-num">2</span><span class="c-missing"></span></div><div class="cap"><span class="dot"></span>#2 Missing</div></div><div class="book  wanted"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(48 70% 42%),hsl(88 65% 22%));" role="img" aria-label="X-Men (1991) #Annual 1">
+    <span class="c-title">X-MEN</span><span class="c-num">Annual 1</span></div><div class="cap"><span class="dot"></span>#Annual 1 Wanted</div></div></div></section><section><div class="runhead"><h2>X-Men</h2><span class="meta">Marvel · 2019–2021</span><span class="count">4 of 21 released issues</span></div>
+<div class="line"><span style="width:19%"></span></div>
+<div class="shelf"><div class="book  owned"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(0 70% 42%),hsl(40 65% 22%));" role="img" aria-label="X-Men (2019) #1, Cover A">
+    <span class="c-title">X-MEN</span><span class="c-num">1</span></div><div class="cap"><span class="dot"></span>#1 Owned <small>Cover A</small></div></div><div class="book  wanted"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(0 70% 42%),hsl(40 65% 22%));" role="img" aria-label="X-Men (2019) #1, Cover B">
+    <span class="c-title">X-MEN</span><span class="c-num">1</span></div><div class="cap"><span class="dot"></span>#1 Wanted <small>Cover B</small></div></div><div class="book  owned"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(0 70% 42%),hsl(40 65% 22%));" role="img" aria-label="X-Men (2019) #2">
+    <span class="c-title">X-MEN</span><span class="c-num">2</span></div><div class="cap"><span class="dot"></span>#2 Owned</div></div></div></section><section><div class="runhead"><h2>A Man Among Ye</h2><span class="meta">Image · 2020–2022</span><span class="count">8 of 8 released issues</span></div>
+<div class="line"><span style="width:100%"></span></div>
+<div class="shelf"><div class="book wide owned"><div class="cover" style="aspect-ratio:1.9047619047619047;background:linear-gradient(100deg,hsl(25 70% 42%),hsl(65 65% 22%));" role="img" aria-label="A Man Among Ye (2020) #1">
+    <span class="c-title">A MAN AMONG YE</span><span class="c-num">1</span></div><div class="cap"><span class="dot"></span>#1 Owned</div></div><div class="book wide owned"><div class="cover" style="aspect-ratio:1.9047619047619047;background:linear-gradient(100deg,hsl(25 70% 42%),hsl(65 65% 22%));" role="img" aria-label="A Man Among Ye (2020) #2">
+    <span class="c-title">A MAN AMONG YE</span><span class="c-num">2</span></div><div class="cap"><span class="dot"></span>#2 Owned</div></div><div class="book wide owned"><div class="cover" style="aspect-ratio:1.9047619047619047;background:linear-gradient(100deg,hsl(25 70% 42%),hsl(65 65% 22%));" role="img" aria-label="A Man Among Ye (2020) #3">
+    <span class="c-title">A MAN AMONG YE</span><span class="c-num">3</span></div><div class="cap"><span class="dot"></span>#3 Owned</div></div></div></section><section><div class="runhead"><h2>Saga</h2><span class="meta">Image · 2012–</span><span class="count">1 of 66 released issues</span></div>
+<div class="line"><span style="width:2%"></span></div>
+<div class="shelf"><div class="book  owned"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(140 70% 42%),hsl(180 65% 22%));" role="img" aria-label="Saga (2012) #1, 2nd printing">
+    <span class="c-title">SAGA</span><span class="c-num">1</span></div><div class="cap"><span class="dot"></span>#1 Owned <small>2nd printing</small></div></div><div class="book  wanted"><div class="cover" style="aspect-ratio:0.6666666666666666;background:linear-gradient(160deg,hsl(140 70% 42%),hsl(180 65% 22%));" role="img" aria-label="Saga (2012) #2">
+    <span class="c-title">SAGA</span><span class="c-num">2</span></div><div class="cap"><span class="dot"></span>#2 Wanted</div></div></div></section>
+</main><div class="dock"><div class="search">Search: x-men 4, saga, annual…</div></div></body></html>

@@ -1,6 +1,7 @@
 **[[Home]]**
 
 - [[Roadmap]]
+- [[Design Directions]]
 - [[Current Architecture]]
 - [[Target Architecture]]
 - [[Data Model]]
