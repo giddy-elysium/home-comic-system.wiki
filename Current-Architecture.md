@@ -1,30 +1,35 @@
 # Current Architecture
 
-How the app works today, as of [v0.4.0](https://github.com/giddy-elysium/home-comic-system/releases/tag/v0.4.0). For setup steps, see the [README](https://github.com/giddy-elysium/home-comic-system#readme).
+How the app works today, as of [v0.5.0](https://github.com/giddy-elysium/home-comic-system/releases/tag/v0.5.0). For setup steps, see the [README](https://github.com/giddy-elysium/home-comic-system#readme).
 
 ## Stack
 
 - [Next.js](https://nextjs.org/) 16 (App Router) with React 19 and TypeScript, on Node.js 24.
 - SQLite through [better-sqlite3](https://github.com/WiseLibs/better-sqlite3), with [Drizzle ORM](https://orm.drizzle.team/) for the schema and migrations.
 - Input validation with [zod](https://zod.dev/).
-- CI on GitHub Actions: lint, typecheck, tests and build.
+- Styling with [Tailwind CSS](https://tailwindcss.com/) 4 and theme tokens in CSS, components in the [shadcn/ui](https://ui.shadcn.com/) pattern, and [Lucide](https://lucide.dev/) icons. See [[Design System]].
+- Tests with the Node.js test runner, [jsdom](https://github.com/jsdom/jsdom) and [axe-core](https://github.com/dequelabs/axe-core) for components, and [Playwright](https://playwright.dev/) in Chrome for pages, keyboard use and journeys.
+- CI on GitHub Actions: lint, typecheck, tests with coverage, build, then the page tests.
 
 ## Where things are
 
 | Folder | What it holds |
 | --- | --- |
-| `src/app/` | The pages: Collection (`collection/`), Run and Issue (`runs/`), not found and errors. Also the layout with the top bar, the theme tokens (`globals.css`), and the Server Actions that save changes (`actions.ts`). |
-| `src/components/` | `ui/`: the design system components. `shell/`: the top bar, search box and breadcrumbs. `collection/`: cover cards and the owned and wanted control. |
-| `src/lib/` | The series catalogue (`catalog.ts`), collection types (`collection.ts`), database reads and writes (`collection-store.ts`), and the browser import parser (`browser-import.ts`). |
+| `src/app/` | The pages: Collection, Search, Run and Issue (`runs/`), Wishlist, Add a comic, the copy forms (`copies/` and `runs/.../copies/`), Settings, not found and errors. Also the quick-results API (`api/search/`), the layout with the top bar, the theme tokens (`globals.css`), and the Server Actions that save changes (`actions.ts`). See [[Page Map]]. |
+| `src/components/` | `ui/`: the design system components. `shell/`: the top bar, search box and breadcrumbs. `collection/`: cover cards, the owned and wanted control, I bought it and the copy fields. `settings/`: the theme choice. |
+| `src/lib/` | The series catalogue (`catalog.ts`), collection types (`collection.ts`), database reads and writes (`collection-store.ts`), search (`search.ts`), the theme setting (`theme.ts`), and the browser import parser (`browser-import.ts`). |
 | `src/db/` | The connection, schema, migrations and seed JSON for the catalogue. |
-| `tests/` | Tests against temporary databases (`npm test`). |
+| `tests/` | Unit, database and component tests, against temporary databases (`npm test`). |
+| `e2e/` | Page tests in Chrome: accessibility in light and dark, keyboard use, and the four [[Page Map]] journeys (`npm run test:pages`, after `npm run build`). |
 | `data/` | Your `collection.db`. It is never committed. |
 
 ## How data flows
 
 1. **Page load.** Each page is a server component. It reads the marks it needs from SQLite and the catalogue, and renders on the server. The layout also reads the wanted count for the top bar.
 2. **Marking an issue.** The owned and wanted control updates straight away (`useOptimistic`). The `setIssueStatus` Server Action validates the input, saves it, and calls `revalidatePath("/", "layout")`, so every page and the top bar show the change. If the save fails, the control shows **Try again**.
-3. **Upgrading from 0.3.0.** Marks that 0.3.0 kept in the browser are sent once to `importBrowserMarks`. It inserts them without overwriting existing marks, and then the browser copy is removed.
+3. **Search.** The search box asks `/api/search` for up to six quick results as you type. Enter opens `/search?q=`, grouped by run.
+4. **Theme.** Settings saves System, Light or Dark in a `theme` cookie, which the layout reads to set the theme on the page.
+5. **Upgrading from 0.3.0.** Marks that 0.3.0 kept in the browser are sent once to `importBrowserMarks`. It inserts them without overwriting existing marks, and then the browser copy is removed.
 
 ## Data
 
@@ -40,7 +45,8 @@ Each limit is confirmed in the code and tracked in an issue.
 | An issue is a positive whole number, so #0, #½, annuals and printings can't be stored | [#15](https://github.com/giddy-elysium/home-comic-system/issues/15) |
 | Release dates are stored in two formats, and some are blank | [#15](https://github.com/giddy-elysium/home-comic-system/issues/15) |
 | One status per issue: you can't own Cover A and want Cover B, or record read separately from owned | [#14](https://github.com/giddy-elysium/home-comic-system/issues/14) |
-| The A Man Among Ye covers are 1200×630 social-media images, cropped to 2:3 on screen | [#36](https://github.com/giddy-elysium/home-comic-system/issues/36), [#16](https://github.com/giddy-elysium/home-comic-system/issues/16) |
+| The A Man Among Ye covers are 1200×630 social-media images. They are shown whole, so they look wide rather than like covers | [#36](https://github.com/giddy-elysium/home-comic-system/issues/36) |
+| Copies, cover choice, reading, adding series and issues, and backup are Preview screens with sample data | [#46](https://github.com/giddy-elysium/home-comic-system/issues/46), [#22](https://github.com/giddy-elysium/home-comic-system/issues/22), [#69](https://github.com/giddy-elysium/home-comic-system/issues/69), [#28](https://github.com/giddy-elysium/home-comic-system/issues/28) |
 | Every save renders the whole page again, and the whole catalogue goes to the browser | [#31](https://github.com/giddy-elysium/home-comic-system/issues/31), [#29](https://github.com/giddy-elysium/home-comic-system/issues/29) |
 | No login, so the app is only safe on one trusted machine | [#39](https://github.com/giddy-elysium/home-comic-system/issues/39), [#34](https://github.com/giddy-elysium/home-comic-system/issues/34) |
 

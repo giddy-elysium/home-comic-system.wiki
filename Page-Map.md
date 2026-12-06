@@ -51,12 +51,12 @@ URLs use **stable keys** that never change when a label is corrected, such as `x
 
 Every page above exists in the app. Parts marked **Preview** show sample data and don't save yet; they become real in v0.7.0 and v0.8.0.
 
-| Collection | Run | Issue |
+| Collection | Run | Issue: Cover A owned, Cover B wanted |
 | --- | --- | --- |
 | ![Collection](design/app/collection.png) | ![Run](design/app/run.png) | ![Issue](design/app/issue.png) |
-| **Wishlist** | **Add a comic** (dark) | **Add a series** (Preview) |
+| **Wishlist**, after I bought it | **Add a comic** (dark) | **Add a series** (Preview) |
 | ![Wishlist](design/app/wishlist.png) | ![Add a comic](design/app/add.png) | ![Add a series](design/app/add-series.png) |
-| **Add a copy** (Preview) | **Settings** (dark) | **Collection list** |
+| **Add a copy**, with a failed save (Preview) | **Settings** (dark) | **Collection list** |
 | ![Add a copy](design/app/copy-new.png) | ![Settings](design/app/settings.png) | ![Collection list](design/app/collection-list.png) |
 
 ## States every page has
