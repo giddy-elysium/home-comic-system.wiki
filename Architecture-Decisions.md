@@ -9,6 +9,9 @@ Short records of the decisions that shape the code. A decision is never edited a
 | 003 | Build the UI with Tailwind CSS and shadcn/ui | Accepted, built in [#16](https://github.com/giddy-elysium/home-comic-system/issues/16) |
 | 004 | Keep stable ids separate from printed issue labels | Proposed, implemented in [#15](https://github.com/giddy-elysium/home-comic-system/issues/15) |
 | 005 | Blend the three design directions, with the editorial shelf as the base | Accepted, from [#68](https://github.com/giddy-elysium/home-comic-system/issues/68) |
+| 006 | Design and build V1 for desktop only, and park phone decisions | Accepted, parked in [#84](https://github.com/giddy-elysium/home-comic-system/issues/84) |
+| 007 | Keep every page in the URL, with a desktop top bar for navigation | Accepted, from [#70](https://github.com/giddy-elysium/home-comic-system/issues/70) |
+| 008 | Share one set of design tokens and components across every screen | Accepted, from [#72](https://github.com/giddy-elysium/home-comic-system/issues/72) |
 
 ## 001: Store the collection in a local SQLite file
 
@@ -55,3 +58,45 @@ Short records of the decisions that shape the code. A decision is never edited a
     - the copy details table on the issue page: grade, certificate and box
 - **Not taken:** A's labels over the cover art and its condensed all-caps headings; C's spreadsheet look as the default view; B's small status dots.
 - **Consequences:** [#72](https://github.com/giddy-elysium/home-comic-system/issues/72) turns this into colours, type and components for both themes, and [#71](https://github.com/giddy-elysium/home-comic-system/issues/71) applies it to each screen.
+
+## 006: Design and build V1 for desktop only, and park phone decisions
+
+- **Context:** the plan designed every V1 screen for phone and desktop. Designing both before anything is built doubles the design work, and the phone app approach isn't chosen until v1.1.0.
+- **Decision:** V1 (up to v1.0.0) is designed, built and tested for desktop. It runs on this computer only ([#34](https://github.com/giddy-elysium/home-comic-system/issues/34)). Every phone decision is parked in [#84](https://github.com/giddy-elysium/home-comic-system/issues/84):
+  - phone navigation and 390 px layouts
+  - tap targets and reach by thumb
+  - the one-handed shop test
+  - reaching the collection from a phone ([#39](https://github.com/giddy-elysium/home-comic-system/issues/39))
+- **Consequences:**
+  - V1 issues check keyboard use and desktop widths instead of touch.
+  - New phone ideas go on [#84](https://github.com/giddy-elysium/home-comic-system/issues/84), not on V1 issues.
+  - The layouts must not rule out a phone version later, but nothing is designed for one yet.
+
+## 007: Keep every page in the URL, with a desktop top bar for navigation
+
+- **Context:** the proof of concept has one page. V1 needs search, collection, runs, issues, the wishlist and adding comics, and you must be able to go back without losing your place.
+- **Decision:** the [[Page Map]]:
+  - Each page has its own URL, using stable keys (`/runs/x-men-1991/issues/4`), never labels that can be corrected.
+  - Search text, filters, sort, view and page number live in the query string, so reload, back and forward keep them.
+  - Long collections use numbered pages, not endless scrolling.
+  - Navigation is a top bar with Collection, Wishlist and Add, a search box that is always visible (<kbd>/</kbd> focuses it), and Settings behind a gear.
+  - `/` redirects to `/collection`.
+- **Consequences:**
+  - Runs and issues need URL keys that never change ([#15](https://github.com/giddy-elysium/home-comic-system/issues/15)).
+  - Quick toggles save in place, so marking an issue never loses your place.
+  - A home page can take `/` later without breaking links.
+
+## 008: Share one set of design tokens and components across every screen
+
+- **Context:** the proof of concept has one hand-written stylesheet. It crops covers, and its status buttons don't show which state is on.
+- **Decision:** the [[Design System]]:
+  - **Colour tokens** for light (paper, ink and rust) and dark (near-black and yellow), every pairing at WCAG 2.2 AA.
+  - **Fonts:** Source Serif 4 for headings and Inter for text, built in with `next/font`.
+  - **A spacing scale.**
+  - **Covers** are never cropped, with nothing drawn over the art.
+  - **Status labels** with an icon and a word: Owned filled green, Wanted filled yellow, Missing a dashed outline.
+  - **One set of components**, with defined states for saving and a failed save.
+- **Consequences:**
+  - [#16](https://github.com/giddy-elysium/home-comic-system/issues/16) builds these as Tailwind tokens and shadcn/ui components (decision 003), and adds no colours or sizes of its own.
+  - The screen designs ([#75](https://github.com/giddy-elysium/home-comic-system/issues/75) to [#82](https://github.com/giddy-elysium/home-comic-system/issues/82)) use only these tokens and components.
+  - Each cover's width and height must be stored ([#15](https://github.com/giddy-elysium/home-comic-system/issues/15)).
