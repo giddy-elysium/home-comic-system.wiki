@@ -13,8 +13,8 @@ How the app works today, as of [v0.4.0](https://github.com/giddy-elysium/home-co
 
 | Folder | What it holds |
 | --- | --- |
-| `src/app/` | The single page (`page.tsx`), layout, global styles, and the Server Actions that save changes (`actions.ts`). |
-| `src/components/dashboard/` | The one screen, split into header stats, series rail, issue panel and cover wall. |
+| `src/app/` | The pages: Collection (`collection/`), Run and Issue (`runs/`), not found and errors. Also the layout with the top bar, the theme tokens (`globals.css`), and the Server Actions that save changes (`actions.ts`). |
+| `src/components/` | `ui/`: the design system components. `shell/`: the top bar, search box and breadcrumbs. `collection/`: cover cards and the owned and wanted control. |
 | `src/lib/` | The series catalogue (`catalog.ts`), collection types (`collection.ts`), database reads and writes (`collection-store.ts`), and the browser import parser (`browser-import.ts`). |
 | `src/db/` | The connection, schema, migrations and seed JSON for the catalogue. |
 | `tests/` | Tests against temporary databases (`npm test`). |
