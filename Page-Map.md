@@ -4,13 +4,13 @@ Every page V1 needs, its URL, what it shows, and how collectors move between pag
 
 ## Navigation
 
-| | Phone (390 px) | Desktop (1440 px) |
-| --- | --- | --- |
-| Main navigation | Bottom bar with four tabs: **Collection**, **Search**, **Wishlist**, **Add** | Top bar with Collection, Wishlist and Add, and a search box that is always visible (press <kbd>/</kbd> to focus it) |
-| Settings | Gear icon in the top bar | Gear icon in the top bar |
-| Going back | The browser or system back gesture, and the run title in the header links up to the run | Breadcrumbs: Collection › X-Men (1991) › #4 |
+V1 is designed for desktop. Phone layouts are parked until after V1 ([#84](https://github.com/giddy-elysium/home-comic-system/issues/84)).
 
-Run, Issue and the copy forms are detail pages. They are not tabs: you reach them from a list, and the tab you came from stays highlighted.
+- **Main navigation:** a top bar with Collection, Wishlist and Add, and a search box that is always visible. Press <kbd>/</kbd> to focus it.
+- **Settings:** a gear icon in the top bar.
+- **Going back:** breadcrumbs (Collection › X-Men (1991) › #4), and the browser back button.
+
+Run, Issue and the copy forms are detail pages. They are not tabs: you reach them from a list, and the section you came from stays highlighted.
 
 ```mermaid
 flowchart LR
@@ -34,11 +34,11 @@ URLs use **stable keys** that never change when a label is corrected, such as `x
 
 | Page | URL | Purpose | Main content | Links out |
 | --- | --- | --- | --- | --- |
-| **Collection** | `/collection`<br>`?view=shelves\|list&q=&publisher=&kind=&read=&sort=&page=` | Browse what I own at home | Shelves: one row of uncropped covers per run, with progress. List: one compact row per run or issue. Filter sidebar on desktop, filter sheet on the phone. | Run, Issue, Add |
-| **Search** | `/search?q=` | Answer "do I own this, which cover?" in a shop | Field focused on open. Results grouped by run (title, publisher, start year), each issue with its covers and a large owned or wanted label. | Run, Issue (with the cover selected) |
+| **Collection** | `/collection`<br>`?view=shelves\|list&q=&publisher=&kind=&read=&sort=&page=` | Browse what I own at home | Shelves: one row of uncropped covers per run, with progress. List: one compact row per run or issue. Filter sidebar. | Run, Issue, Add |
+| **Search** | `/search?q=` | Answer "do I own this, which cover?" | Field focused on open. Results grouped by run (title, publisher, start year), each issue with its covers and a large owned or wanted label. | Run, Issue (with the cover selected) |
 | **Run** | `/runs/{run}`<br>`?show=all\|missing\|owned\|wanted&view=grid\|list` | See a run's progress and gaps | Header: title, publisher, years, "12 of 20" progress. Issues in order, annuals and specials after the main run, upcoming issues marked and not counted. Quick toggles for owned and wanted on each issue. | Issue, Add issues (for a series I added) |
 | **Issue** | `/runs/{run}/issues/{issue}`<br>`?cover={edition}` | See every cover and my copies | All covers, uncropped, each with owned or wanted. My copies in a details table (grade, certificate, box). Read or unread and rating. Previous and next issue. | Add a copy, Edit a copy, previous and next issue, Run |
-| **Add or edit a copy** | `/runs/{run}/issues/{issue}/copies/new?cover=&from=wishlist`<br>`/copies/{copy}` | Record a physical copy | Cover (or unknown), grade, certificate, signature, box, price paid, purchase date, notes. A sheet on the phone, a dialog on desktop. | Back to where it was opened from |
+| **Add or edit a copy** | `/runs/{run}/issues/{issue}/copies/new?cover=&from=wishlist`<br>`/copies/{copy}` | Record a physical copy | Cover (or unknown), grade, certificate, signature, box, price paid, purchase date, notes. A dialog over the issue page. | Back to where it was opened from |
 | **Wishlist** | `/wishlist?q=&sort=` | See what I'm hunting for | Wanted issues and covers grouped by run. **I bought it** on each entry. | Issue, Add a copy (from the wishlist) |
 | **Add a comic** | `/add?q=` | Start from the catalogue, so I don't create a duplicate | Search of the catalogue. If the run isn't there: **Add a series**. | Run, Add a series |
 | **Add a series** | `/runs/new` | Add a run the catalogue doesn't know | Publisher, title, start year. Warns and links to the existing run if the title and year already exist. | Add issues |
@@ -60,14 +60,14 @@ URLs use **stable keys** that never change when a label is corrected, such as `x
 
 ## Flows
 
-### 1. Check a book in a shop
+### 1. Check whether I own a book
 
 | Step | Page | URL | Way back |
 | --- | --- | --- | --- |
-| Tap **Search** | Search | `/search` | The previous tab |
-| Type "x-men 4" | Search results | `/search?q=x-men+4` | Clear the field |
+| Press <kbd>/</kbd> and type | Search | `/search` | The previous page |
+| "x-men 4" | Search results | `/search?q=x-men+4` | Clear the field |
 | Most answers end here: the owned or wanted label is beside each cover | | | |
-| Tap Cover B of #4 | Issue | `/runs/x-men-1991/issues/4?cover=b` | Back: the same results, at the same scroll position |
+| Click Cover B of #4 | Issue | `/runs/x-men-1991/issues/4?cover=b` | Back: the same results, at the same scroll position |
 
 ### 2. Browse at home and pick something to read
 
@@ -75,8 +75,8 @@ URLs use **stable keys** that never change when a label is corrected, such as `x
 | --- | --- | --- | --- |
 | Open the app | Collection, shelves | `/collection` | |
 | Filter to unread | Collection | `/collection?read=unread` | Clear the filter |
-| Tap a run's shelf | Run | `/runs/saga-2012` | Back: the same filters and scroll position |
-| Tap the next unread issue | Issue | `/runs/saga-2012/issues/7` | Back to the run, or up through the header |
+| Click a run's shelf | Run | `/runs/saga-2012` | Back: the same filters and scroll position |
+| Click the next unread issue | Issue | `/runs/saga-2012/issues/7` | Back to the run, or up through the header |
 | Mark it read | Issue | (same) | |
 
 ### 3. Complete a run
@@ -85,8 +85,8 @@ URLs use **stable keys** that never change when a label is corrected, such as `x
 | --- | --- | --- | --- |
 | Open the run and show what's missing | Run | `/runs/x-men-1991?show=missing` | Show all |
 | Mark #12 as wanted (any cover), or open it to want one cover | Run or Issue | `/runs/x-men-1991/issues/12` | Back to the missing list |
-| Later, in the shop: open **Wishlist** | Wishlist | `/wishlist` | |
-| Tap **I bought it** | Add a copy | `/runs/x-men-1991/issues/12/copies/new?from=wishlist` | Cancel: back to the wishlist, nothing changed |
+| Later, after buying it: open **Wishlist** | Wishlist | `/wishlist` | |
+| Click **I bought it** | Add a copy | `/runs/x-men-1991/issues/12/copies/new?from=wishlist` | Cancel: back to the wishlist, nothing changed |
 | Save | Wishlist | `/wishlist` | The entry is marked acquired and the run's progress goes up |
 
 ### 4. Add my first ten comics
@@ -94,9 +94,9 @@ URLs use **stable keys** that never change when a label is corrected, such as `x
 | Step | Page | URL | Way back |
 | --- | --- | --- | --- |
 | First open: an empty collection | Collection | `/collection` | |
-| Tap **Add your first comic** | Add a comic | `/add` | Back to the collection |
+| Click **Add your first comic** | Add a comic | `/add` | Back to the collection |
 | Search "saga": it isn't in the catalogue | Add a comic | `/add?q=saga` | |
-| Tap **Add a series**: Image, Saga, 2012 | Add a series | `/runs/new` | Cancel: back to the search |
+| Click **Add a series**: Image, Saga, 2012 | Add a series | `/runs/new` | Cancel: back to the search |
 | Add issues `1-10` | Add issues | `/runs/saga-2012/issues/new` | Back to the run |
 | Mark the ones I own | Run | `/runs/saga-2012` | Collection |
 
