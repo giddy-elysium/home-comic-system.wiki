@@ -14,6 +14,6 @@
 
 **Screens**
 
-- [[Screen Navigation|Navigation]]
+- [[Navigation|Screen Navigation]]
 
 [Project board](https://github.com/users/giddy-elysium/projects/2) · [Issues](https://github.com/giddy-elysium/home-comic-system/issues)
