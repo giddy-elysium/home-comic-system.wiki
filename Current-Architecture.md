@@ -22,8 +22,8 @@ How the app works today, as of [v0.4.0](https://github.com/giddy-elysium/home-co
 
 ## How data flows
 
-1. **Page load.** `src/app/page.tsx` runs on the server. It reads every mark from SQLite and passes them, with the whole catalogue, to one client component.
-2. **Marking an issue.** The screen updates straight away (`useOptimistic`). The `setIssueStatus` Server Action validates the input, saves it, and calls `revalidatePath("/")`, which renders the whole page again.
+1. **Page load.** Each page is a server component. It reads the marks it needs from SQLite and the catalogue, and renders on the server. The layout also reads the wanted count for the top bar.
+2. **Marking an issue.** The owned and wanted control updates straight away (`useOptimistic`). The `setIssueStatus` Server Action validates the input, saves it, and calls `revalidatePath("/", "layout")`, so every page and the top bar show the change. If the save fails, the control shows **Try again**.
 3. **Upgrading from 0.3.0.** Marks that 0.3.0 kept in the browser are sent once to `importBrowserMarks`. It inserts them without overwriting existing marks, and then the browser copy is removed.
 
 ## Data
