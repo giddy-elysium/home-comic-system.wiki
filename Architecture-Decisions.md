@@ -12,6 +12,7 @@ Short records of the decisions that shape the code. A decision is never edited a
 | 006 | Design and build V1 for desktop only, and park phone decisions | Accepted, parked in [#84](https://github.com/giddy-elysium/home-comic-system/issues/84) |
 | 007 | Keep every page in the URL, with a desktop top bar for navigation | Accepted, from [#70](https://github.com/giddy-elysium/home-comic-system/issues/70) |
 | 008 | Share one set of design tokens and components across every screen | Accepted, from [#72](https://github.com/giddy-elysium/home-comic-system/issues/72) |
+| 009 | Move to the Drizzle 1.0 release candidate before the v0.6.0 migrations | Accepted, from [#95](https://github.com/giddy-elysium/home-comic-system/issues/95) |
 
 ## 001: Store the collection in a local SQLite file
 
@@ -100,3 +101,14 @@ Short records of the decisions that shape the code. A decision is never edited a
   - [#16](https://github.com/giddy-elysium/home-comic-system/issues/16) builds these as Tailwind tokens and shadcn/ui components (decision 003), and adds no colours or sizes of its own.
   - The screen designs ([#75](https://github.com/giddy-elysium/home-comic-system/issues/75) to [#82](https://github.com/giddy-elysium/home-comic-system/issues/82)) use only these tokens and components.
   - Each cover's width and height must be stored ([#15](https://github.com/giddy-elysium/home-comic-system/issues/15)).
+
+## 009: Move to the Drizzle 1.0 release candidate before the v0.6.0 migrations
+
+- **Context:** Drizzle 0.x (`drizzle-orm` 0.45, `drizzle-kit` 0.31) pulls in the deprecated `@esbuild-kit` packages, and needed an override to avoid a vulnerable esbuild. Drizzle 1.0 changes the migrations folder layout and the relational query API, but it is still a release candidate (1.0.0-rc.6). v0.6.0 adds the migrations for stable ids ([#15](https://github.com/giddy-elysium/home-comic-system/issues/15)) and variants ([#14](https://github.com/giddy-elysium/home-comic-system/issues/14)).
+- **Decision:** use the 1.0 release candidate now, so the new migrations are written in its layout from the start, instead of converting them after 1.0 ships.
+  - `drizzle-orm` and `drizzle-kit` are pinned to the same exact version, with no `^`, and move together.
+  - The existing migration was converted with `drizzle-kit up`. Relational queries use `defineRelations` and object `where` filters.
+- **Consequences:**
+  - A release candidate can still change, so each Drizzle upgrade is its own change and must pass the upgrade tests for databases from 0.3.0, 0.4.0 and 0.5.0.
+  - The project moves to the final 1.0 when it ships.
+  - 1.0 can use Node's built-in SQLite once it is stable, which would remove the native better-sqlite3 add-on.
