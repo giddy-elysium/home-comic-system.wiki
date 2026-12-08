@@ -7,7 +7,7 @@ Short records of the decisions that shape the code. A decision is never edited a
 | 001 | Store the collection in a local SQLite file | Accepted |
 | 002 | Write through Server Actions that validate with zod | Accepted |
 | 003 | Build the UI with Tailwind CSS and shadcn/ui | Accepted, built in [#16](https://github.com/giddy-elysium/home-comic-system/issues/16) |
-| 004 | Keep stable ids separate from printed issue labels | Proposed, implemented in [#15](https://github.com/giddy-elysium/home-comic-system/issues/15) |
+| 004 | Keep stable ids separate from printed issue labels | Accepted, built in [#15](https://github.com/giddy-elysium/home-comic-system/issues/15) |
 | 005 | Blend the three design directions, with the editorial shelf as the base | Accepted, from [#68](https://github.com/giddy-elysium/home-comic-system/issues/68) |
 | 006 | Design and build V1 for desktop only, and park phone decisions | Accepted, parked in [#84](https://github.com/giddy-elysium/home-comic-system/issues/84) |
 | 007 | Keep every page in the URL, with a desktop top bar for navigation | Accepted, from [#70](https://github.com/giddy-elysium/home-comic-system/issues/70) |
@@ -39,10 +39,15 @@ Short records of the decisions that shape the code. A decision is never edited a
 ## 004: Keep stable ids separate from printed issue labels
 
 - **Context:** issues are identified by a positive whole number today, which can't express #0, #½, annuals or printings.
-- **Decision (proposed):** every issue and edition has an internal id that never changes. The printed label and the sort key are separate fields.
+- **Decision:** every publisher, run, issue and edition has two identities that never change:
+  - a number `id`, which other tables link to
+  - a text `key` for addresses, written in the seed rather than worked out from the label. Run keys are the title and start year (`x-men-1991`). Issue keys are unique within the run (`4`, `0`, `half`, `annual-1`).
+
+  The printed label, the kind and the sort key are separate fields. Printings and covers are editions of an issue.
 - **Consequences:**
   - Corrections and catalogue refreshes never break links to copies or wishlist entries.
-  - Existing marks need a one-time mapping ([#14](https://github.com/giddy-elysium/home-comic-system/issues/14)).
+  - The two runs used for testing were rekeyed (`new-mutants-2019`, `a-man-among-ye-2020`), and their marks were dropped rather than mapped, because they were test data. There are no redirects from the old addresses.
+  - `new` can't be a key, because it names the add pages.
 
 ## 005: Blend the three design directions, with the editorial shelf as the base
 

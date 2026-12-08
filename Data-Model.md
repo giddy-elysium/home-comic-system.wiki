@@ -1,6 +1,8 @@
 # Data Model
 
-The initial V1 model. [#15](https://github.com/giddy-elysium/home-comic-system/issues/15) implements the catalogue, and [#14](https://github.com/giddy-elysium/home-comic-system/issues/14) implements the collection and its migration. Table names and id formats are decided in those pull requests.
+The initial V1 model. [#15](https://github.com/giddy-elysium/home-comic-system/issues/15) built the catalogue, and [#14](https://github.com/giddy-elysium/home-comic-system/issues/14) builds the collection and its migration.
+
+**Catalogue tables** ([database docs](https://github.com/giddy-elysium/home-comic-system/blob/main/docs/database.md#schema)): `publishers`, `series`, `issues` and `editions`. Each row has a number `id` that other tables link to, and a `key` for addresses that never changes ([decision 004](Architecture-Decisions#004-keep-stable-ids-separate-from-printed-issue-labels)). Each row also records its `source`, `catalogue` or `user`. Marks are in `issue_statuses`, keyed by `issue_id`, until #14 replaces them with copies and wishlist entries.
 
 ## Catalogue: what exists
 
@@ -31,4 +33,3 @@ The initial V1 model. [#15](https://github.com/giddy-elysium/home-comic-system/i
   - `wanted` becomes an issue-level wishlist entry.
   - `updated_at` is kept.
   - A backup is taken first ([#28](https://github.com/giddy-elysium/home-comic-system/issues/28)).
-- **Upgrading from 0.3.0:** marks from the browser follow the same path.
